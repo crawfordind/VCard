@@ -154,3 +154,21 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+// Copy email button: a fallback for phones or apps that don't open mail links
+(function () {
+    const btn = document.getElementById('copyEmail');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+        const label = btn.querySelector('span');
+        const email = btn.dataset.email;
+        const done = function (ok) {
+            label.textContent = ok ? 'Copied' : email;
+            setTimeout(function () { label.textContent = 'Copy email address'; }, 2500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(false); });
+        } else {
+            done(false);
+        }
+    });
+})();
